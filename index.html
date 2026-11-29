@@ -114,7 +114,6 @@
   }
   .list-cta:hover small, .list-cta:focus-visible small { color: var(--ink); }
   .list-cta .arrow { transition: transform .25s; }
-  .list-cta.imp-cta { display: flex; width: fit-content; margin: 2px auto 0; }
   .list-cta:hover .arrow { transform: translateX(-4px); }
   .soc svg { transition: filter .25s; }
   .soc:hover svg, .soc:focus-visible svg { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .7)); }
@@ -200,6 +199,9 @@
   }
   .kinds button:hover, .kinds button:focus-visible { opacity: 1; text-shadow: 0 0 14px rgba(255, 255, 255, .65); }
   .kinds button[aria-selected="true"] { opacity: 1; border-bottom-color: currentColor; font-weight: 400; }
+  .kinds .kind-link { display: inline-flex; align-items: center; padding: 8px 2px 9px; min-height: 44px; border-bottom: 1px solid transparent; color: #FFFFFF; text-decoration: none; font: 300 16px "Heebo", sans-serif; letter-spacing: .08em; opacity: .55; transition: opacity .25s, text-shadow .25s; }
+  .kinds .kind-link:hover, .kinds .kind-link:focus-visible { opacity: 1; text-shadow: 0 0 14px rgba(255, 255, 255, .65); }
+  .kinds .kind-link[aria-current="page"] { opacity: 1; border-bottom-color: currentColor; font-weight: 400; }
   .empty-kind { border: 1px solid var(--rule); background: var(--bg); padding: 40px 22px; text-align: center; }
   .empty-kind h2 { font-family: "Michroma", sans-serif; font-size: 18px; letter-spacing: .08em; }
   .empty-kind p { color: var(--muted); margin-top: 10px; line-height: 1.6; }
@@ -485,11 +487,6 @@
       <span>העלאת הרכב שלכם לאתר</span>
       <span class="arrow" aria-hidden="true">←</span>
     </a>
-    <a class="list-cta imp-cta" href="import.html">
-      <small>רוצים רכב חדש מחו״ל?</small>
-      <span>יבוא רכבי יוקרה מקנדה וארה״ב</span>
-      <span class="arrow" aria-hidden="true">←</span>
-    </a>
   </header>
 
   <dialog class="sell" id="sell" aria-labelledby="sell-title">
@@ -530,6 +527,7 @@
     <div class="filters">
       <div class="kinds" id="kinds" role="tablist" aria-label="סוג כלי רכב" hidden>
         <button type="button" role="tab" data-kind="car" aria-selected="true">רכבים</button>
+        <a class="kind-link" href="import.html">יבוא מחו״ל</a>
       </div>
       <div class="brands" id="brands" hidden>
         <button type="button" class="brands-toggle" aria-expanded="false" aria-controls="brands-list">סוג רכב</button>
