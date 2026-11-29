@@ -114,6 +114,7 @@
   }
   .list-cta:hover small, .list-cta:focus-visible small { color: var(--ink); }
   .list-cta .arrow { transition: transform .25s; }
+  .list-cta.imp-cta { display: flex; width: fit-content; margin: 2px auto 0; }
   .list-cta:hover .arrow { transform: translateX(-4px); }
   .soc svg { transition: filter .25s; }
   .soc:hover svg, .soc:focus-visible svg { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .7)); }
@@ -482,6 +483,11 @@
     <a class="list-cta" href="list-your-car.html" data-open-sell>
       <small>יש לכם רכב יוקרה למכירה?</small>
       <span>העלאת הרכב שלכם לאתר</span>
+      <span class="arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="list-cta imp-cta" href="import.html">
+      <small>רוצים רכב חדש מחו״ל?</small>
+      <span>יבוא רכבי יוקרה מקנדה וארה״ב</span>
       <span class="arrow" aria-hidden="true">←</span>
     </a>
   </header>
