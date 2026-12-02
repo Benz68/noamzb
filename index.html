@@ -2696,13 +2696,11 @@
 </aside>
 <script>
   (function () {
-    var k = "lotPop1", p = document.getElementById("lotPop");
-    try { if (localStorage.getItem(k)) return; } catch (e) {}
+    var p = document.getElementById("lotPop");
     p.hidden = false;
     setTimeout(function () { p.classList.add("show"); }, 1800);
-    function done() { p.classList.remove("show"); try { localStorage.setItem(k, "1"); } catch (e) {} setTimeout(function () { p.hidden = true; }, 500); }
+    function done() { p.classList.remove("show"); setTimeout(function () { p.hidden = true; }, 500); }
     p.querySelector(".lp-x").addEventListener("click", done);
-    p.querySelector(".lp-more").addEventListener("click", function () { try { localStorage.setItem(k, "1"); } catch (e) {} });
   })();
 </script>
 </body>
