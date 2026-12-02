@@ -475,6 +475,19 @@
     .cta svg { width: 16px; height: 16px; }
     .deal-tag, .illus { font-size: 10px !important; padding: 3px 7px !important; }
   }
+
+  /* "new lot soon" popup, bottom of screen */
+  .lot-pop { position: fixed; bottom: 18px; left: 18px; z-index: 60; width: min(380px, calc(100vw - 32px)); background: #0E0F11; color: #fff; padding: 18px 20px 18px 44px; border-top: 3px solid #C8102E; box-shadow: 0 10px 30px rgba(0,0,0,.35); transform: translateY(140%); opacity: 0; transition: transform .45s ease, opacity .45s ease; }
+  .lot-pop.show { transform: none; opacity: 1; }
+  .lot-pop .lp-tag { font-size: 12px; letter-spacing: .08em; color: #C8102E; font-weight: 700; }
+  .lot-pop .lp-title { font-size: 18px; font-weight: 700; margin: 2px 0 6px; }
+  .lot-pop .lp-text { font-size: 14.5px; color: #C9CCD0; line-height: 1.5; }
+  .lot-pop .lp-more { display: inline-block; margin-top: 12px; padding: 9px 16px; background: #fff; color: #0E0F11; text-decoration: none; font-size: 14.5px; }
+  .lot-pop .lp-more:hover { background: #E4E6E8; }
+  .lot-pop .lp-x { position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; background: none; border: 0; color: #9A9FA5; font-size: 22px; line-height: 1; cursor: pointer; }
+  .lot-pop .lp-x:hover { color: #fff; }
+  @media (max-width: 700px) { .lot-pop { left: 16px; right: 16px; bottom: 16px; width: auto; } }
+  @media (prefers-reduced-motion: reduce) { .lot-pop { transition: none; } }
 </style>
 </head>
 <body>
@@ -2672,6 +2685,24 @@
         new MutationObserver(loadShown).observe(list, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
       }
     })();
+</script>
+<aside class="lot-pop" id="lotPop" role="dialog" aria-labelledby="lpTitle" hidden>
+  <button type="button" class="lp-x" aria-label="סגירה">×</button>
+  <p class="lp-tag">בקרוב</p>
+  <p class="lp-title" id="lpTitle">נפתח מגרש רכבים חדש</p>
+  <p class="lp-text">רוצים למכור את הרכב שלכם מהר יותר? הכניסו אותו למגרש שלנו, או פרסמו אותו בלי להביא אותו.</p>
+  <a class="lp-more" href="lot.html">מידע נוסף ←</a>
+</aside>
+<script>
+  (function () {
+    var k = "lotPop1", p = document.getElementById("lotPop");
+    try { if (localStorage.getItem(k)) return; } catch (e) {}
+    p.hidden = false;
+    setTimeout(function () { p.classList.add("show"); }, 1800);
+    function done() { p.classList.remove("show"); try { localStorage.setItem(k, "1"); } catch (e) {} setTimeout(function () { p.hidden = true; }, 500); }
+    p.querySelector(".lp-x").addEventListener("click", done);
+    p.querySelector(".lp-more").addEventListener("click", function () { try { localStorage.setItem(k, "1"); } catch (e) {} });
+  })();
 </script>
 </body>
 </html>
